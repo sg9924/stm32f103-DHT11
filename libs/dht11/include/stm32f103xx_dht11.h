@@ -4,14 +4,12 @@
 #include"stm32f103xx.h"
 #include"stm32f103xx_core.h"
 #include"stm32f103xx_gpio.h"
+#include"stm32f103xx_dwt.h"
 
 #define DHT11_SAMPLE_DELAY_US              40U     //sample point after a rising edge
 #define DHT11_BIT_TIMEOUT_US               120U    //max wait for any single data edge
 #define DHT11_FRAME_TIMEOUT_US             8000U   //cap on the whole 40-bit frame
 #define DHT11_TIMEOUT_DEFAULT_MS           30U
-
-#define DWT_CYCLES_PER_US                (RCC_Get_SYSCLK() / 1000000U)
-#define DWT_US_TO_CYCLES(us)             ((uint32_t)(us) * DWT_CYCLES_PER_US)
 
 
 //Status
